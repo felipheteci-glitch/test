@@ -1,0 +1,125 @@
+#home {
+    display: flex;
+    align-items: center; /* Centraliza verticalmente o conteúdo */
+    justify-content: space-between;
+    min-height: calc(100vh - 91px);
+    position: relative;
+    padding: 20px 8%;
+}
+
+#cta {
+    width: 45%; /* Aumentei um pouco para o texto não ficar muito espremido */
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    z-index: 3; /* Garante que o texto fique acima da shape */
+}
+
+#cta .title {
+    font-size: 4rem;
+    color: #1d1d1d;
+    line-height: 1.1; /* Melhora a leitura de títulos grandes */
+}
+
+#cta .title span {
+    color: #e9a209;
+}
+
+#cta .description {
+    font-size: 1.2rem;
+    color: #434343;
+}
+
+#cta_buttons {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+/* Ajuste no botão de telefone para combinar com o .btn-default */
+#phone_button {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: center;
+    background-color: #ffffff;
+    padding: 10px 18px;
+    font-weight: 600;
+    box-shadow: 0px 0px 12px 4px rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    color: #1d1d1d;
+    transition: transform 0.3s ease;
+}
+
+#phone_button:hover {
+    transform: scale(1.05);
+}
+
+#phone_button i {
+    color: #e9a209;
+    font-size: 1.2rem;
+}
+
+#banner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50%;
+    z-index: 2;
+    border-radius: 20px;
+}
+
+#banner img {
+    width: 100%; 
+    max-width: 550px; 
+    height: auto;
+    filter: drop-shadow(10px 10px 20px rgba(0,0,0,0.2)); /* Sombra realista na pizza */
+}
+
+.shape {
+    background-color: #ffe8b4;
+    width: 45%;
+    height: 100%;
+    position: absolute;
+    border-radius: 40% 0% 0% 50%; /* Ajustei as curvas para um visual mais fluido */
+    top: 0;
+    right: 0;
+    z-index: 1;
+}
+
+/* Responsividade para Celular */
+@media screen and (max-width: 900px) {
+    #home {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 50px;
+        min-height: auto;
+    }
+
+    #cta {
+        width: 100%;
+        align-items: center;
+        margin-bottom: 40px;
+    }
+
+    #cta .title {
+        font-size: 3rem;
+    }
+
+    #cta_buttons {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    #cta_buttons a, #phone_button {
+        width: 100%;
+    }
+
+    #banner {
+        width: 100%;
+    }
+
+    .shape {
+        display: none; /* Remove a forma amarela no mobile para o visual ficar limpo */
+    }
+}
